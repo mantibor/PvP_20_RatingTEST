@@ -20,11 +20,11 @@ function ns.GetResetTime()
 end
 
 --- Проверяет, является ли timestamp «новым» (не устаревшим).
---- Возвращает true, если ts отсутствует, меньше EPOCH_MIN
+--- Возвращает true, если ts отсутствует, меньше 0
 --- или не старше MAX_CACHE_AGE секунд.
 function ns.IsNew(ts)
 	ts = tonumber(ts)
-	if not ts or ts <= ns.EPOCH_MIN then return true end
+	if not ts or ts <= 0 then return true end
 	return (time() - ts) <= ns.MAX_CACHE_AGE
 end
 
