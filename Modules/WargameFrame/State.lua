@@ -135,12 +135,12 @@ end
 
 function ns.IsWargameFrameTargetAllowed()
     if not ns.IsWargameFrameWargameMode() then return false end
-    local bracket = ns.BRACKETS[state.currentBracket]
+    local bracket = BRACKETS[state.currentBracket]
     return bracket == nil or bracket.name ~= PVP_RATED_SOLO_SHUFFLE
 end
 
 function ns.IsWargameFrameBattleground()
-    local bracket = ns.BRACKETS[state.currentBracket]
+    local bracket = BRACKETS[state.currentBracket]
     return (ns.IsWargameFrameWargameMode() or ns.IsWargameFrameSpectatorMode()) and bracket and bracket.size == 0
 end
 
