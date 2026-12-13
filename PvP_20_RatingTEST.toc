@@ -42,17 +42,31 @@ Modules\InspectFrame\InspectFrame.xml
 Modules\HonorFrame\HonorFrame.lua
 Modules\HonorFrame\HonorFrame.xml
 
-Modules\WargameFrame\WargameFrame.lua
+Modules\WargameFrame\State.lua
+Modules\WargameFrame\Validation.lua
+Modules\WargameFrame\FriendList.lua
+Modules\WargameFrame\Frame.lua
 Modules\WargameFrame\WargameFrame.xml
 
-Modules\Leaderboard\DataAggregator.lua
+Modules\Scoreboard\Config.lua
+Modules\Scoreboard\Data.lua
+Modules\Scoreboard\Table.lua
+Modules\Scoreboard\Frame.lua
+
+Modules\Leaderboard\Data.lua
 Modules\Leaderboard\Leaderboard.lua
 Modules\Leaderboard\Leaderboard.xml
 
-Modules\CustomQueue\StateMachine.lua
-Modules\CustomQueue\WargameFlow.lua
-Modules\CustomQueue\DevMenu.lua
+Modules\CustomQueue\Queue\Network.lua
+Modules\CustomQueue\Queue\RoleCheck.lua
+Modules\CustomQueue\Queue\State.lua
+Modules\CustomQueue\Queue\UI.lua
 
-Modules\Scoreboard.lua
+Modules\CustomQueue\Wargame\Flow.lua
+Modules\CustomQueue\Wargame\State.lua
+Modules\CustomQueue\Wargame\TeamBuilder.lua
+Modules\CustomQueue\Wargame\UI.lua
+
+
 Modules\InspectQueue.lua
 Modules\Debug.lua
