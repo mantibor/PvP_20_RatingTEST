@@ -39,7 +39,10 @@ Core\Comm.lua
 Modules\InspectFrame\InspectFrame.lua
 Modules\InspectFrame\InspectFrame.xml
 
-Modules\HonorFrame\HonorFrame.lua
+Modules\HonorFrame\Config.lua
+Modules\HonorFrame\Data.lua
+Modules\HonorFrame\Frame.lua
+Modules\HonorFrame\UI.lua
 Modules\HonorFrame\HonorFrame.xml
 
 Modules\WargameFrame\State.lua
