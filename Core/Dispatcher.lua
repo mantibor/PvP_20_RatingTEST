@@ -102,7 +102,7 @@ function ns.BuildFullCacheSnapshot()
             }
         end
     end
-    return "CS" .. ns.EncodeForSend({ v = ns.PROTOCOL_VERSION, s = ns.CompactSnapshot(snapshot, ns.SeasonBase()) })
+    return "CS" .. ns.EncodeForSend({ v = ns.VERSION, s = ns.CompactSnapshot(snapshot, ns.SeasonBase()) })
 end
 
 -- ============================================================================
@@ -116,7 +116,7 @@ local function BuildHandshakePayload()
     if matchCount == 0 and pdCount == 0 then return nil end
 
     return "ML" .. ns.EncodeForSend({
-        v = ns.PROTOCOL_VERSION,
+        v = ns.VERSION,
         mth = matchCount > 0 and { c = matchCount, l = matchLastTs - ns.SeasonBase() } or nil,
         pdh = pdCount > 0 and { c = pdCount } or nil
     })
@@ -178,7 +178,7 @@ local function HandleCacheQuery(sender, data, distribution)
         if #timestamps > 0 then
             local diffs = {}
             for i, ts in ipairs(timestamps) do diffs[i] = ts - base end
-            local p = ns.EncodeForSend({ v = ns.PROTOCOL_VERSION, mt = diffs })
+            local p = ns.EncodeForSend({ v = ns.VERSION, mt = diffs })
             if p then ns.SendWhisper("ML" .. p, sender) end
         end
         return
@@ -196,7 +196,7 @@ local function HandleCacheQuery(sender, data, distribution)
                 end
             end
             if next(matches) then
-                local resp = ns.EncodeForSend({ v = ns.PROTOCOL_VERSION, md = matches })
+                local resp = ns.EncodeForSend({ v = ns.VERSION, md = matches })
                 if resp then ns.SendWhisper("MR" .. resp, sender) end
             end
         end
@@ -215,7 +215,7 @@ local function HandleMatchesList(sender, data)
                 if not matchDB[base + d] then missing[#missing + 1] = d end
             end
             if #missing > 0 then
-                local req = ns.EncodeForSend({ v = ns.PROTOCOL_VERSION, mr = missing })
+                local req = ns.EncodeForSend({ v = ns.VERSION, mr = missing })
                 if req then ns.SendWhisper("MQ" .. req, sender) end
             end
         end
@@ -227,7 +227,7 @@ local function HandleMatchesList(sender, data)
         local remoteLastTs = base + (tonumber(data.mth.l) or 0)
         local myTs = ns.GetAllMatchTimestamps()
         if #myTs < remoteCount or (myTs[#myTs] or 0) < remoteLastTs then
-            local reqPayload = ns.EncodeForSend({ v = ns.PROTOCOL_VERSION, mtr = true })
+            local reqPayload = ns.EncodeForSend({ v = ns.VERSION, mtr = true })
             if reqPayload then ns.SendWhisper("CQ" .. reqPayload, sender) end
         end
         return
@@ -235,7 +235,7 @@ local function HandleMatchesList(sender, data)
 
     if type(data.pdh) == "table" then
         if ns.GetWhitelistStats() < (tonumber(data.pdh.c) or 0) then
-            local reqPayload = ns.EncodeForSend({ v = ns.PROTOCOL_VERSION, pdr = true })
+            local reqPayload = ns.EncodeForSend({ v = ns.VERSION, pdr = true })
             if reqPayload then ns.SendWhisper("CQ" .. reqPayload, sender) end
         end
         return
@@ -296,7 +296,7 @@ function ns.DispatchMessage(sender, payload, distribution)
 
     -- 3. AceSerializer: кэш и матчи
     local data = ns.DecodePayload(payload:sub(3))
-    if not data or data.v ~= ns.PROTOCOL_VERSION then return end
+    if not data or data.v ~= ns.VERSION then return end
 
     if key == "CQ" then
         HandleCacheQuery(normalizedSender, data, distribution)
