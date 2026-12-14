@@ -167,3 +167,28 @@ function ns.IsGlicko2Provisional(guid)
     if not rec then return true end
     return rec.rd > 200
 end
+
+function ns.ComputeNewRatingSkirmish(oldRating, hasData, isWin, enemyAvg, allyAvg)
+    if not hasData or not oldRating then return 0 end
+    
+    -- Базовая ELO-подобная формула для стычек
+    local diff = oldRating - enemyAvg
+    local baseDelta = 24
+    local factor = 1 - (diff / 400)
+    factor = math.max(0.5, math.min(1.5, factor)) -- Ограничиваем множитель от 0.5 до 1.5
+    
+    local delta = baseDelta * factor
+    local newRating = oldRating + (isWin and math.floor(delta + 0.5) or math.floor(-delta + 0.5))
+    
+    return math.max(0, newRating)
+end
+
+function ns.CalculateBGRatingDelta(currentRating, enemyAvg, isWin)
+    local diff = currentRating - enemyAvg
+    local baseDelta = 24
+    local factor = 1 - (diff / 400)
+    factor = math.max(0.5, math.min(1.5, factor))
+    
+    local delta = baseDelta * factor
+    return isWin and math.floor(delta + 0.5) or math.floor(-delta + 0.5)
+end
