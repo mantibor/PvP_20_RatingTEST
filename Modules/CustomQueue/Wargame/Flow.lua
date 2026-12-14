@@ -295,7 +295,6 @@ end
 -- MESSAGE HANDLERS & REGISTRATION
 -- ============================================================================
 local function OnWargameSetupMsg(sender, message, _, isSelf)
-    if isSelf then return end
     local lastMsg, lastAt = ns.GetWargameSetupMeta()
     if message == lastMsg and GetTime() - lastAt < 30 then return end
     ns.SetWargameSetupMeta(message, GetTime())
