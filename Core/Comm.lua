@@ -173,7 +173,7 @@ end
 local syncedInCurrentGroup = false
 
 local function HandleRosterUpdate()
-    if IsInGroup(LE_PARTY_CATEGORY_HOME) then
+    if IsInGroup(1) then
         if not syncedInCurrentGroup then
             syncedInCurrentGroup = true
             local req = "CQ" .. ns.EncodeForSend({ v = ns.VERSION, req = true })
