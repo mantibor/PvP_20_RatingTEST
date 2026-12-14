@@ -312,7 +312,7 @@ local function OnWargameSetupMsg(sender, message, _, isSelf)
         local function add(team, token)
             local name, mark = token:match("^(.-)([%*%+]?)$")
             local base, code = name:match("^(.-)=([THD])$")
-            if base then name = base; roles[name] = ROLE_BY_CODE[code] end
+            if base then name = base; roles[name] = ns.ROLE_BY_CODE[code] end
             team[#team + 1] = name
             if mark == "*" then senderName = name elseif mark == "+" then receiverName = name end
         end
