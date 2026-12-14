@@ -176,7 +176,7 @@ local function HandleRosterUpdate()
     if IsInGroup(LE_PARTY_CATEGORY_HOME) then
         if not syncedInCurrentGroup then
             syncedInCurrentGroup = true
-            local req = "CQ" .. ns.EncodeForSend({ v = VERSION, req = true })
+            local req = "CQ" .. ns.EncodeForSend({ v = ns.VERSION, req = true })
             if req then ns.SendInstance(req) end
             ns.BroadcastHandshake()
         end
@@ -207,7 +207,7 @@ local function HandleMatchComplete()
         end
     end
 
-    local req = "CQ" .. ns.EncodeForSend({ v = ns.PROTOCOL_VERSION, req = true })
+    local req = "CQ" .. ns.EncodeForSend({ v = ns.VERSION, req = true })
     if req then
         for _, name in ipairs(enemyNames) do
             if IsPlayerValid(name) then ns.SendWhisper(req, name) end
