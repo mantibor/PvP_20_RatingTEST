@@ -1,7 +1,7 @@
 local addonName, ns = ...
 
 local ROLE_CODE = { HEALER = "H", DAMAGER = "D", TANK = "T" }
-local ROLE_BY_CODE = { H = "HEALER", D = "DAMAGER", T = "TANK" }
+ns.ROLE_BY_CODE = { H = "HEALER", D = "DAMAGER", T = "TANK" }
 
 local function GetQueueBucket(queueKey)
     local bucket = queueKey and ns.GetQueueRoster()[queueKey]
